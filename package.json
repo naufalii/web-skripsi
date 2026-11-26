@@ -1,0 +1,51 @@
+{
+  "name": "skripsi-os",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:clean-demo": "tsx src/db/clean-demo.ts",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.4.3",
+    "@neondatabase/serverless": "^1.0.0",
+    "@tanstack/react-query": "^5.66.0",
+    "@tanstack/react-virtual": "^3.14.0",
+    "@tiptap/extension-placeholder": "^3.35.0",
+    "@tiptap/pm": "^3.35.0",
+    "@tiptap/react": "^3.35.0",
+    "@tiptap/starter-kit": "^3.35.0",
+    "better-auth": "^1.2.0",
+    "clsx": "^2.1.1",
+    "docx": "^9.16.0",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.7.0",
+    "idb-keyval": "^6.2.1",
+    "lucide-react": "^0.475.0",
+    "next": "^15.5.29",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "~4.1.18",
+    "@types/node": "^20.17.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "drizzle-kit": "^0.31.4",
+    "eslint": "^9.22.0",
+    "eslint-config-next": "^15.5.29",
+    "postcss": "^8.5.3",
+    "tailwindcss": "~4.1.18",
+    "typescript": "^5.8.2"
+  }
+}

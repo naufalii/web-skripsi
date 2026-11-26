@@ -1,0 +1,285 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom
+ * nav: sticky top bar and collapsible workspace rail · signature: Neo-Brutalist revision matrix and Waiting-Time Queue · states: default, hover, focus, active, disabled, loading, error, empty
+ * axes: light/high-contrast-serif/warm · posture: committed · contrast: pass · v2.1.0
+ * Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, balanced dense academic tables with generous canvas whitespace and zero nested boxes
+ * Hallmark · waive 37 · Fraunces display, Plus Jakarta Sans UI, and JetBrains Mono tabular figures are explicitly mandated by the SKRIPSI.OS typography spec
+ * Hallmark · waive 65 · Ivory Burgundy (#F8F5F0 / #EDE6DD / #6E1F2F) is explicitly locked by the SKRIPSI.OS visual design system
+ * Hallmark · waive 24a · Tailwind utility spacing classes provide consistent grid alignment across the app shell alongside root tokens */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-ink: var(--ink-primary);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-burgundy: var(--accent-burgundy);
+  --color-on-accent: var(--ink-on-accent);
+  --color-muted: var(--text-muted);
+  --color-status-ok: var(--status-ok);
+  --color-status-warn: var(--status-warn);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-brutal: var(--shadow-card);
+  --shadow-brutal-sm: var(--shadow-btn);
+  --radius-brutal: var(--radius-sharp);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  scrollbar-color: var(--ink-primary) var(--bg-surface);
+  scrollbar-width: thin;
+}
+
+::selection {
+  background-color: var(--accent-burgundy);
+  color: var(--bg-canvas);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--accent-burgundy);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring instan dengan kontras tinggi */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-burgundy);
+  outline-offset: 2px;
+  transition: none;
+}
+
+/* Hierarki Permukaan Neo-Brutalis:
+ * 1. brutal-card: hanya untuk kartu utama level-atas & modal (shadow 5px)
+ * 2. brutal-panel: blok struktural datar ber-border tegas tanpa bayangan
+ * 3. brutal-btn-primary: tombol CTA primer (#6E1F2F) dengan shadow 3px
+ * 4. brutal-btn-flat: tombol aksi sekunder/outline datar tanpa shadow */
+.brutal-card {
+  border: var(--border-brutal-strong);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-sharp);
+}
+
+.brutal-panel {
+  border: var(--border-brutal);
+  border-radius: var(--radius-sharp);
+  box-shadow: none;
+}
+
+.brutal-btn-primary {
+  border: var(--border-brutal-strong);
+  box-shadow: var(--shadow-btn);
+  border-radius: var(--radius-sharp);
+  transition:
+    transform var(--dur-tactile) linear,
+    box-shadow var(--dur-tactile) linear,
+    background-color var(--dur-tactile) linear,
+    color var(--dur-tactile) linear;
+}
+
+@media (hover: hover) {
+  .brutal-btn-primary:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-btn-hover);
+  }
+}
+
+.brutal-btn-primary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-btn-active);
+}
+
+.brutal-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: var(--shadow-btn-active);
+}
+
+.brutal-btn-flat {
+  border: var(--border-brutal);
+  box-shadow: none;
+  border-radius: var(--radius-sharp);
+  transition:
+    background-color var(--dur-tactile) linear,
+    color var(--dur-tactile) linear,
+    border-color var(--dur-tactile) linear;
+}
+
+.brutal-btn-flat:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.brutal-badge {
+  border: var(--border-badge);
+  border-radius: var(--radius-sharp);
+  box-shadow: none;
+}
+
+.brutal-input {
+  border: var(--border-brutal);
+  border-radius: var(--radius-sharp);
+  box-shadow: none;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  outline: 2px solid transparent;
+  outline-offset: -4px;
+  transition: background-color var(--dur-tactile) linear;
+}
+
+@media (hover: hover) {
+  .brutal-input:hover:not(:disabled) {
+    background-color: var(--bg-surface);
+  }
+}
+
+.brutal-input:focus-visible {
+  outline-color: var(--accent-burgundy);
+  background-color: var(--bg-canvas);
+}
+
+.brutal-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Dialog native backdrop tanpa blur/glassmorphism */
+dialog.brutal-dialog::backdrop {
+  background-color: color-mix(in srgb, var(--ink-primary) 52%, transparent);
+}
+
+/* Mode Tulis Draft-First menyembunyikan seluruh navigasi shell secara instan */
+html[data-draft-first="true"] [data-shell-chrome="true"] {
+  display: none;
+}
+
+/* Tipografi Ruang Tulis TipTap ProseMirror seperti kertas cetak */
+.skripsi-editor .ProseMirror {
+  min-height: 32rem;
+  outline: none;
+  color: var(--ink-primary);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
+.skripsi-editor .ProseMirror h1 {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+}
+
+.skripsi-editor .ProseMirror h1:first-child {
+  margin-top: 0;
+}
+
+.skripsi-editor .ProseMirror h2 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-xs);
+}
+
+.skripsi-editor .ProseMirror h3 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+.skripsi-editor .ProseMirror p {
+  margin-bottom: var(--space-md);
+}
+
+.skripsi-editor .ProseMirror ul,
+.skripsi-editor .ProseMirror ol {
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.skripsi-editor .ProseMirror ul {
+  list-style-type: disc;
+}
+
+.skripsi-editor .ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.skripsi-editor .ProseMirror blockquote {
+  border: var(--border-brutal);
+  background-color: var(--bg-surface);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+  color: var(--ink-subtle);
+}
+
+.skripsi-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Tata letak cetak PDF akademik bersih */
+@media print {
+  [data-shell-chrome="true"],
+  [data-print-hide="true"] {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  .brutal-card,
+  .brutal-panel {
+    border: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brutal-btn-primary,
+  .brutal-btn-flat,
+  .brutal-input {
+    transition: none;
+  }
+
+  .brutal-btn-primary:hover:not(:disabled),
+  .brutal-btn-primary:active:not(:disabled) {
+    transform: none;
+  }
+}

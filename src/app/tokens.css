@@ -1,0 +1,33 @@
+:root {
+  /* Palet Ivory Burgundy 60 / 30 / 10 */
+  --bg-canvas: #F8F5F0;
+  --bg-surface: #EDE6DD;
+  --ink-primary: #1B1416;
+  --accent-burgundy: #6E1F2F;
+  --text-muted: #9A8F89;
+  --status-ok: #2D5A3D;
+  --status-warn: #9A5B13;
+
+  /* Token struktural Editorial Neo-Brutalism */
+  --ink-on-accent: var(--bg-canvas);
+  --ink-subtle: color-mix(in srgb, var(--ink-primary) 72%, var(--bg-canvas));
+  --border-brutal: 2px solid var(--ink-primary);
+  --border-brutal-strong: 2.5px solid var(--ink-primary);
+  --border-badge: 1.5px solid var(--ink-primary);
+  --shadow-card: 5px 5px 0px var(--ink-primary);
+  --shadow-btn: 3px 3px 0px var(--ink-primary);
+  --shadow-btn-hover: 4px 4px 0px var(--ink-primary);
+  --shadow-btn-active: 0px 0px 0px var(--ink-primary);
+  --radius-sharp: 0px;
+  --dur-tactile: 100ms;
+
+  /* Skala jarak editorial */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+}
