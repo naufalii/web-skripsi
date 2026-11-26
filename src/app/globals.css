@@ -19,9 +19,9 @@
   --color-status-ok: var(--status-ok);
   --color-status-warn: var(--status-warn);
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-plus-jakarta);
+  --font-mono: var(--font-jetbrains-mono);
 
   --shadow-brutal: var(--shadow-card);
   --shadow-brutal-sm: var(--shadow-btn);

@@ -8,6 +8,11 @@
   --status-ok: #2D5A3D;
   --status-warn: #9A5B13;
 
+  /* Tipografi self-hosted (@fontsource-variable) */
+  --font-fraunces: "Fraunces Variable", Georgia, serif;
+  --font-plus-jakarta: "Plus Jakarta Sans Variable", system-ui, -apple-system, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
   /* Token struktural Editorial Neo-Brutalism */
   --ink-on-accent: var(--bg-canvas);
   --ink-subtle: color-mix(in srgb, var(--ink-primary) 72%, var(--bg-canvas));
